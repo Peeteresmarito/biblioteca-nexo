@@ -1,0 +1,54 @@
+{
+  "info": {
+    "name": "Biblioteca Nexo API",
+    "description": "Peticiones de ejemplo para autenticación y CRUD de autores, categorías y libros.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api" },
+    { "key": "token", "value": "" },
+    { "key": "authorId", "value": "1" },
+    { "key": "categoryId", "value": "1" },
+    { "key": "bookId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Autenticación",
+      "item": [{
+        "name": "Login",
+        "event": [{ "listen": "test", "script": { "exec": ["const json = pm.response.json();", "if (json.token) pm.collectionVariables.set('token', json.token);"] } }],
+        "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"Admin123!\"\n}" }, "url": "{{baseUrl}}/auth/login" }
+      }]
+    },
+    {
+      "name": "Autores",
+      "item": [
+        { "name": "Listar autores", "request": { "method": "GET", "url": "{{baseUrl}}/authors" } },
+        { "name": "Obtener autor", "request": { "method": "GET", "url": "{{baseUrl}}/authors/{{authorId}}" } },
+        { "name": "Crear autor", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ursula K. Le Guin\",\n  \"nationality\": \"Estadounidense\",\n  \"birth_year\": 1929,\n  \"biography\": \"Autora de ciencia ficción.\"\n}" }, "url": "{{baseUrl}}/authors" } },
+        { "name": "Actualizar autor", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ursula K. Le Guin\",\n  \"nationality\": \"Estadounidense\",\n  \"birth_year\": 1929,\n  \"biography\": \"Escritora y ensayista.\"\n}" }, "url": "{{baseUrl}}/authors/{{authorId}}" } },
+        { "name": "Eliminar autor", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/authors/{{authorId}}" } }
+      ]
+    },
+    {
+      "name": "Categorías",
+      "item": [
+        { "name": "Listar categorías", "request": { "method": "GET", "url": "{{baseUrl}}/categories" } },
+        { "name": "Crear categoría", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ciencia ficción\",\n  \"description\": \"Narrativa especulativa.\"\n}" }, "url": "{{baseUrl}}/categories" } },
+        { "name": "Actualizar categoría", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ciencia ficción\",\n  \"description\": \"Narrativa especulativa y tecnológica.\"\n}" }, "url": "{{baseUrl}}/categories/{{categoryId}}" } },
+        { "name": "Eliminar categoría", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/categories/{{categoryId}}" } }
+      ]
+    },
+    {
+      "name": "Libros",
+      "item": [
+        { "name": "Listar y buscar libros", "request": { "method": "GET", "url": "{{baseUrl}}/books?search=" } },
+        { "name": "Obtener libro", "request": { "method": "GET", "url": "{{baseUrl}}/books/{{bookId}}" } },
+        { "name": "Crear libro", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Los desposeídos\",\n  \"isbn\": \"9780000000003\",\n  \"publication_year\": 1974,\n  \"description\": \"Novela de ciencia ficción social.\",\n  \"author_id\": {{authorId}},\n  \"category_id\": {{categoryId}}\n}" }, "url": "{{baseUrl}}/books" } },
+        { "name": "Actualizar libro", "request": { "method": "PUT", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"title\": \"Los desposeídos\",\n  \"isbn\": \"9780000000003\",\n  \"publication_year\": 1974,\n  \"description\": \"Edición actualizada.\",\n  \"author_id\": {{authorId}},\n  \"category_id\": {{categoryId}}\n}" }, "url": "{{baseUrl}}/books/{{bookId}}" } },
+        { "name": "Subir portada", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "body": { "mode": "formdata", "formdata": [{ "key": "cover", "type": "file", "src": "" }] }, "url": "{{baseUrl}}/books/{{bookId}}/cover" } },
+        { "name": "Eliminar libro", "request": { "method": "DELETE", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{baseUrl}}/books/{{bookId}}" } }
+      ]
+    }
+  ]
+}
