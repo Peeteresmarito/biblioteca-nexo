@@ -31,7 +31,7 @@ Un autor y una categoría pueden tener muchos libros. No pueden eliminarse mient
 ## Instalación
 
 ```bash
-git clone <URL-DEL-REPOSITORIO>
+git clone https://github.com/Peeteresmarito/biblioteca-nexo.git
 cd biblioteca-fullstack
 npm install
 copy .env.example .env
@@ -95,10 +95,9 @@ Importar `postman/Biblioteca-Nexo.postman_collection.json`. La petición de logi
 
 Cada funcionalidad se desarrolla en una rama independiente y se integra mediante Pull Request:
 
-1. `feature/backend-sqlite`
+1. `feature/backend-rest`
 2. `feature/frontend-crud`
-3. `feature/auth-validation`
-4. `feature/images-docs-tests`
+3. `feature/documentacion-calidad`
 
 Los mensajes de commit describen una sola unidad de trabajo. La rama `main` conserva únicamente funcionalidades revisadas e integradas.
 
